@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i> EduPredict AI
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#prediction">Predict</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Student Performance <span>Prediction System</span></h1>
+            <p>Empowering education through Machine Learning. Predict student results accurately and unlock actionable insights for better academic outcomes.</p>
+            <div class="hero-buttons">
+                <a href="#prediction" class="btn btn-primary">Try Prediction</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About the Project</h2>
+                <p>Understanding the core of predictive analytics in education.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Why Predict Student Performance?</h3>
+                    <p>Early identification of at-risk students allows educators to provide timely interventions. This project leverages the power of Data Science to analyze past behaviors and academic records, outputting highly accurate predictions regarding future student performance.</p>
+                    
+                    <h3>Technologies Used</h3>
+                    <ul class="tech-list">
+                        <li><i class="fa-brands fa-python"></i> Python</li>
+                        <li><i class="fa-solid fa-robot"></i> Machine Learning</li>
+                        <li><i class="fa-solid fa-chart-line"></i> Scikit-learn</li>
+                        <li><i class="fa-brands fa-html5"></i> HTML5 / CSS3 / JS</li>
+                    </ul>
+                </div>
+                <div class="about-image-placeholder">
+                    <!-- Placeholder graphic or illustration -->
+                    <div class="glass-card tech-card">
+                        <i class="fa-solid fa-network-wired fa-4x text-blue"></i>
+                        <h4>ML Model Processing</h4>
+                        <p>Powered by Random Forest Algorithm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+                <p>Everything you need to analyze and improve academic results.</p>
+            </div>
+            <div class="grid">
+                <div class="feature-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Smart Predictions</h3>
+                    <p>Accurately predict if a student will Pass or Fail based on historical data patterns.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3>Deep Analysis</h3>
+                    <p>Analyze key factors like attendance, study hours, and past marks comprehensively.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Actionable Suggestions</h3>
+                    <p>Receive AI-driven recommendations tailored to improve specific weak points.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>Data Visualization</h3>
+                    <p>Interactive charts and graphs for an intuitive understanding of the data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="prediction" class="section prediction">
+        <div class="container">
+            <div class="section-title">
+                <h2>Predict Performance</h2>
+                <p>Enter the student details to simulate the ML prediction model.</p>
+            </div>
+            <div class="prediction-container">
+                <form id="predictionForm" class="glass-form">
+                    <div class="form-group">
+                        <label for="studentName"><i class="fa-solid fa-user"></i> Student Name</label>
+                        <input type="text" id="studentName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance"><i class="fa-solid fa-calendar-check"></i> Attendance (%)</label>
+                        <input type="number" id="attendance" min="0" max="100" required placeholder="e.g. 85">
+                    </div>
+                    <div class="form-group">
+                        <label for="studyHours"><i class="fa-solid fa-clock"></i> Study Hours / Day</label>
+                        <input type="number" id="studyHours" min="0" max="24" step="0.5" required placeholder="e.g. 4.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="prevMarks"><i class="fa-solid fa-graduation-cap"></i> Previous Marks (%)</label>
+                        <input type="number" id="prevMarks" min="0" max="100" required placeholder="e.g. 78">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-microchip"></i> Run Prediction Model
+                    </button>
+                </form>
+
+                <!-- Result Card (Hidden by default) -->
+                <div id="resultCard" class="result-card hidden">
+                    <h3>Prediction Result</h3>
+                    <div class="result-display">
+                        <span id="resultStatus" class="status-badge">Processing...</span>
+                    </div>
+                    <div class="result-details">
+                        <p><strong>Name:</strong> <span id="resName"></span></p>
+                        <p><strong>Expected Grade:</strong> <span id="resGrade"></span></p>
+                    </div>
+                    <div class="ai-suggestion" id="aiSuggestion">
+                        <!-- Suggestion text injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section dashboard bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Analytics Dashboard</h2>
+                <p>Visual representation of student data trends.</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="chart-container glass-card">
+                    <h3>Attendance vs Marks Trend</h3>
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+                <div class="chart-container glass-card">
+                    <h3>Study Hours Impact</h3>
+                    <canvas id="studyHoursChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Have questions? Reach out to the project team.</p>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Student Performance Prediction System. Built for AI & ML Mini Project.</p>
+        </div>
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
